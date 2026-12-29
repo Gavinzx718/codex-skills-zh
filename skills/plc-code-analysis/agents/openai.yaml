@@ -1,0 +1,4 @@
+interface:
+  display_name: "PLC 导出代码讲解"
+  short_description: "离线读懂西门子 TIA Portal 导出逻辑、变量和启动条件"
+  default_prompt: "用 $plc-code-analysis 解释这段 SCL 里输出什么时候为真，列出变量和代码依据。"

@@ -1,0 +1,421 @@
+﻿来源与适配说明   /   2026.12.29
+
+这份合集包含本地编写的技能、公开项目中的技能与工具接入说明。各目录保留原有的许可和署名文件。来源链接用来查项目、脚本和部署方法。部分记录能定位版本，另一些只指向项目主页。各项目仍以其自己的许可与使用条件为准。
+
+一、与原环境的区别
+
+• 保留技能目录结构和十个子技能。部分工具的原有扩展字段移到 metadata，原有的显式调用设置跟随 agents/openai.yaml 保留。
+• 剔除本机用户名、个人库引用、私有路径和特定模型偏好。来源标注、示例用的通用目录和上游作者署名保留。
+• 下列九项使用独立编写的中文精简版。整理时未取得足以直接随包附带原实现的许可信息。「精简」可作为步骤指引使用，完整命令、示例和配套脚本请从原项目了解。
+
+  ai-avatar-video    https://github.com/bankai-skills/superpowers
+  ai-image-generation    https://github.com/bankai-skills/superpowers
+  ai-video-generation    https://github.com/bankai-skills/superpowers
+  autocad-dwg-redraw    https://github.com/pengxiaoan/autocad-dwg-redraw-skill/tree/ed182ec5966caaaf1d82d6ad4015435a27a8a909
+  autocad-image-redraw    https://github.com/pengxiaoan/autocad-dwg-redraw-skill/tree/ed182ec5966caaaf1d82d6ad4015435a27a8a909
+  dance    https://github.com/vibe-motion/dance/tree/11986f6fd1e746648b86e226799c5c121062b3d6
+  kiro-motion-studio    https://github.com/KRYPT-123/kiro-motion-studio
+  motion    https://github.com/motiondivision/ai-kit/tree/293de53a125d2f1626a5a315fe33d99b0b5349a6
+  twitter-automation    https://github.com/bankai-skills/superpowers
+• 省略了 Dance 示例音轨、media-use 的第三方音效和 Blueprint 的四个展示动图。需要音源时准备自己的素材。随包的 Blueprint 采样说明见 sfx/samples/SOURCES.md。没有打包插件缓存、外部运行环境或个人项目。
+• 分享副本中的 HyperFrames 系列入口取消了自动发送使用事件的指引，media-use 随包的统计模块改为不发送。外部命令行和在线服务有各自的设置，使用前自行核对。
+• SolidWorks 的附加组件未带上游示例签名密钥。自行构建 AddinHost 时必须设置 CadStudioSigningKey 为自己的本地签名密钥路径。签名检查保留，随包的文件摘要已更新。
+
+二、常见依赖
+
+• 100x 需要单独的命令行和模型配置，按上游要求准备 Node.js、Git 及浏览器工具。专业操作需核对所选模型和权限。
+• 网页设计、前端与音视频工具按项目核对 Node.js、Python、浏览器、FFmpeg 和服务账号。ACE-Step 依赖独立服务与模型，ACESTEP_CONFIG_FILE 可指向自己的配置。不要把密钥写入分享目录。
+• Blender、Unity、Godot、Unreal、Roblox 等编辑器和扩展另装。MCP 工具需要单独连接。Humanoit 需要编辑器端配对。Dynamic Bones 辅助脚本使用 BLENDER_EXE 与 DYNAMIC_BONES_PROFILE。Kawaii Physics 离线脚本用 KAWAII_PHYSICS_HOME。
+• See-through 查看已有 PSD 需要 psd-tools。自动分层另需匹配的推理环境、源码和两组 NF4 模型。设置 SEE_THROUGH_HOME 和 SEE_THROUGH_MODELS。模型清单仅记录相对文件名与文件大小。
+• 游戏工坊需要 GAME_WORKSHOP_HOME 指向上游项目，Material Maker 辅助脚本需要配置 MATERIAL_MAKER_HOME。Azure、Foundry、社交平台与发布平台需要相应授权。
+• CAD、仿真、求解器及相关运行库另备。请按实际技能内的说明确认支持的平台和版本。安装技能不会自动取得商业软件许可。
+
+三、按安装目录查来源
+
+01   学习、写作与调研
+  homework-coach    本地编写的通用技能
+  textbook-evidence-finder    本地编写的通用技能
+  research-with-sources    本地编写的通用技能
+  humanizer    https://github.com/blader/humanizer
+  python-zero-to-ai    本地编写的通用技能
+  windows-computer-basics    本地编写的通用技能
+  code-debugger    本地编写的通用技能
+  lesson-ppt-competition    本地编写的通用技能
+  slides    https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  openmaic    https://github.com/THU-MAIC/OpenMAIC/tree/d80bc95cbd4855d04b17f991b05f8fd45f1f7b6d
+  icm-architect    https://github.com/RinDig/icm-architect/tree/8bc2f5610d3843b3ffa31a142effe6b6337fef3c
+  find-skills    https://github.com/vercel-labs/skills
+
+02   需求、代码与测试
+  brainstorming    https://github.com/obra/superpowers
+  grilling    https://github.com/mattpocock/skills
+  grill-me    https://github.com/mattpocock/skills
+  grill-with-docs    https://github.com/mattpocock/skills
+  writing-plans    https://github.com/obra/superpowers
+  domain-modeling    https://github.com/mattpocock/skills
+  codebase-design    https://github.com/mattpocock/skills
+  improve-codebase-architecture    https://github.com/mattpocock/skills
+  tdd    https://github.com/mattpocock/skills
+  systematic-debugging    https://github.com/obra/superpowers
+  code-review    https://github.com/mattpocock/skills
+  ponytail-review    https://github.com/DietrichGebert/ponytail
+  ponytail-audit    https://github.com/DietrichGebert/ponytail
+  verification-before-completion    https://github.com/obra/superpowers
+  gravitas    https://github.com/udaysharmadev/Gravitas/tree/8fb39476533275a7dab36b7e01b7884b6ec1acbe
+  fast-anything    https://github.com/EL4CTEO/fast-anything/tree/7e3b8dbd59e942e8e3ce79c1bed0d88848896647
+  reverse-engineer-anything    https://github.com/morluto/rea/tree/858e992dc2d91228212bbf644398559eeba38fd6
+
+03   100x 原型协作
+  100x    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-setup    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-adhd    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-mockup    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-solo    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-judge    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-grind    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-bakeoff    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-overnight    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-status    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-continue    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-wrapup    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+  100x-report    https://github.com/DeadInternetStudios/100x-engineer-skill/tree/db57003588b2dd3804b77534eeb21252738b9e93
+
+04   网页、界面与运营
+  frontend-design    https://github.com/anthropics/skills
+  ui-ux-pro-max    https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  design-system    https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  ui-taste    https://uizze.sh/
+  uizze-ui    https://github.com/uizze/uizze
+  design-mobile-apps    https://github.com/designed-by-ai/skills
+  apple-design    https://github.com/dickwu/apple-design-skill/tree/f3379aca87f2c25ce934a121aefc7c1d2e8b0cdb
+  impeccable    https://github.com/pbakaus/impeccable
+  unslop-anything    https://github.com/erkamyaman/unslop-anything/tree/43cf15eb430454fe354a4a83e9d2f7c066139e0f
+  web-design-guidelines    https://github.com/vercel-labs/agent-skills
+  vercel-react-best-practices    https://github.com/vercel-labs/agent-skills
+  agent-browser    https://github.com/vercel-labs/agent-browser
+  seo-suite    https://github.com/everyinfra/seo-skills
+  twitter-automation（精简）    https://github.com/bankai-skills/superpowers
+
+05   平面设计与图像
+  brand-identity    https://github.com/fatihaydost/brand-identity-skill/tree/fc4836730b5cb5307ace56bdcbd61372e31f67aa
+  logo-design    https://github.com/kaankiziltug/logo-design-skill/tree/734090317a2155c5bf1ae8bd4cc85c6848a0128f
+  canvas-design    https://github.com/anthropics/skills
+  editable-design    https://github.com/yejy53/Editable-Design/tree/fadd9d99e4bc93be5a73d36db9f1cd0a312b1815
+  gc-minimal-zine-poster-v0-3    https://github.com/LiamGvchi/gc-minimal-zine-poster/tree/ddb0d66b24a94f9c4fdd1f02835a836a2db3774e
+  baoyu-cover-image    https://github.com/JimLiu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c
+  baoyu-infographic    https://github.com/JimLiu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c
+  baoyu-comic    https://github.com/JimLiu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c
+  diagram-design    https://github.com/cathrynlavery/diagram-design
+  vector-illustration    https://github.com/syi0808/svg-skills/tree/61265b82d7800728a0c6521eb4cd89bc2b9451c2
+  algorithmic-art    https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0
+  pixel-art    https://github.com/ervareza/agent-skill-pixel-art/tree/c56b62004923c2b36a50447bdb608a722c0449d3
+  papercraft    https://github.com/xikhar/papercraft
+  ecommerce-image-workflow    https://github.com/nexu-io/open-design/tree/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b
+  gpt-image    https://github.com/wuyoscar/GPT-Image2-Skill/tree/8a1e114104a5c0eb4cdccaad21d90ba7819379a5
+  ai-image-generation（精简）    https://github.com/bankai-skills/superpowers
+  see-through    https://github.com/shitagaki-lab/see-through/tree/fc4440db7c076518e313f378e28b1504e9886a95
+
+06   音乐、动效与视频
+  motion-design    https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb
+  motion（精简）    https://github.com/motiondivision/ai-kit/tree/293de53a125d2f1626a5a315fe33d99b0b5349a6
+  dance（精简）    https://github.com/vibe-motion/dance/tree/11986f6fd1e746648b86e226799c5c121062b3d6
+  kiro-motion-studio（精简）    https://github.com/KRYPT-123/kiro-motion-studio
+  hyperframes    https://github.com/heygen-com/hyperframes
+  hyperframes-cli    https://github.com/heygen-com/hyperframes
+  hyperframes-registry    https://github.com/heygen-com/hyperframes
+  media-use    https://github.com/heygen-com/hyperframes
+  moneyprinterturbo-video    https://github.com/harry0703/MoneyPrinterTurbo/tree/7d1759dade5bf68473be3c5f03d3980e24cbd26b
+  ai-video-generation（精简）    https://github.com/bankai-skills/superpowers
+  ai-avatar-video（精简）    https://github.com/bankai-skills/superpowers
+  acestep    https://github.com/ACE-Music/ACE-Step-1.5/tree/2e59c9d00d62c86ddb3d3b779203a20663f001f7
+  acestep-docs    https://github.com/ACE-Music/ACE-Step-1.5/tree/2e59c9d00d62c86ddb3d3b779203a20663f001f7
+  acestep-songwriting    https://github.com/ACE-Music/ACE-Step-1.5/tree/2e59c9d00d62c86ddb3d3b779203a20663f001f7
+  web-audio-api-synthesis    https://github.com/hamzabellouch/agent-skills/tree/e905af21e5f1e1c3ca605e9656c3a7930360a84e
+  audio-design    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+
+07   Blender 建模与场景
+  blender-core    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-workflow-recipes    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-scene-setup    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-hardsurface-modeling    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-sculpting    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-retopology-uv    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-geometry-nodes    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-environment-kits    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-pbr-materials    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-texturing    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-texture-baking    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-lighting-lookdev    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-time-of-day    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-weather-fx    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-stylized-npr    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blueprint    https://github.com/Nyxera0x/blueprint/tree/2d3463e42de902bef64157fdfb0dc1d09790b740
+  zcst-campus    https://github.com/ayuanjc/zcst-campus/tree/v251
+
+08   Blender 动画与交付
+  anime-character-studio    https://github.com/ycwdjb599-hub/anime-character-studio/tree/d4e84f31ddc623563e157df5f7e1c4c2ad87869b
+  blender-character-rigging    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-facial-shapekeys    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-clothing    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-hair-grooming    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-animation    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-dynamic-bones    https://github.com/suliaosuiss/XPBD-Skeletal-Dynamics-Plugin-for-blender-5.3/tree/743ecf5bc1a9611e56b54fc290e8353ce5a3ebd2
+  blender-simulation    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  physika    https://github.com/voyager-so/physika/tree/fd5196690951ca2f7f37dbda4e9d7b92daf68116
+  blender-rendering    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-video-editing    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-game-optimization    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-asset-qa    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-export-pipelines    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-pipeline-automation    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-addon-development    https://github.com/EL4CTEO/blender-skills/tree/6a3a46fe136f07a00f27ac961d6cb3762057e7a0
+  blender-mcp    https://github.com/ahujasid/mcp-for-blender/tree/c1f669ad7766e6b7625f4a9d42d9b923e0c5ed3f
+  blender-to-unity    https://github.com/CoplayDev/unity-mcp/tree/aa5fc638d623f56178d50329d9ad8c541a57fe66
+
+09   Humanoit 角色制作
+  humanoit    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-wizard    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-fitting    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-tripo    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-body    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-face    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-smoothing    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-hair    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-hands    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-feet    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-clothing    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-stylization    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+  humanoit-anime    https://github.com/azakhary/humanoit/tree/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4
+
+10   机械制图与仿真
+  cad    https://github.com/earthtojake/text-to-cad/tree/0e50ad0f83e04bc4f26e5428943b639e5d8cff0a
+  engineering-drawing    https://github.com/earthtojake/text-to-cad/tree/0e50ad0f83e04bc4f26e5428943b639e5d8cff0a
+  fea    https://github.com/earthtojake/text-to-cad/tree/0e50ad0f83e04bc4f26e5428943b639e5d8cff0a
+  cae-agent-hub    https://github.com/Cai-aa/CAE-Agent-Hub/tree/c2849bcd4cf7e0a1bbb80964b63eca3a5f3bc682
+  plc-code-analysis    https://github.com/Czarnak/totally-integrated-claude/tree/7b805e1d10b0fdeb794bf4e9ed8ea112f7d92703
+  autocad-dwg-redraw（精简）    https://github.com/pengxiaoan/autocad-dwg-redraw-skill/tree/ed182ec5966caaaf1d82d6ad4015435a27a8a909
+  autocad-image-redraw（精简）    https://github.com/pengxiaoan/autocad-dwg-redraw-skill/tree/ed182ec5966caaaf1d82d6ad4015435a27a8a909
+  solidworks-automation    https://github.com/wzyn20051216/solidworks-automation-skill/tree/500c26a64f36498f305079582e447c87417a7dca
+  solidworks-vibecad    随 solidworks-automation 安装
+  solidworks-engineering-drawing    随 solidworks-automation 安装
+  solidworks-fillet-chamfer-cnc    随 solidworks-automation 安装
+  solidworks-threaded-holes    随 solidworks-automation 安装
+  autocad-automation    随 solidworks-automation 安装
+
+11   游戏设计与核心系统
+  router    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  engine-guide    https://github.com/htdt/godogen/tree/07eaa1d11e82dc15bfdee1fcda994ec09cb6d965
+  game-docs    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  prototype-fast    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  game-loop    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  game-jam    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  level-design    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  game-feel    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  game-ui-ux    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  game-visuals    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  camera-systems    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  input-systems    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  physics-tuning    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  game-ai    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  ai-behavior-trees-utility-ai    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  dialogue-systems    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  save-systems    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  procedural-gen    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+
+12   游戏类型与素材
+  platformer    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  fps-shooter    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  puzzle    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  tower-defense    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  card-game    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  rpg    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roguelike    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  survival-crafting    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  visual-novel    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  create-game-assets    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  asset-gen    https://github.com/htdt/godogen/tree/07eaa1d11e82dc15bfdee1fcda994ec09cb6d965
+  game-workshop    https://github.com/95276657ccc/game-workshop/tree/c5f82a73bc89d0a9b6f494f7907569b9a06341db
+  material-maker    https://github.com/RodZill4/material-maker/tree/8ab66fa760e241a125cfcacf54a204778d349f51
+  shader-programming    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  ohmygame-studio    https://github.com/WhiteTowerAI/ohmygame/tree/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed
+  opengame    https://github.com/nexu-io/opengame/tree/4b89e5f4658fe1d394e29bb772a43f082219770d
+
+13   网页游戏与发布检查
+  game-engine    https://github.com/github/awesome-copilot/tree/a79765242d31b158ce279f11a88f7eb155a52aea
+  phaser-core    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  phaser-arcade-physics    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  pixijs-rendering    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  three-js    https://github.com/Jbmanllr/agent-skills/tree/319a0f1aac3b3580e736d457f217d716b356aa35
+  threejs-scene-setup    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  threejs-gltf-loading    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  threejs-materials-lighting    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  rapier    https://github.com/dimforge/rapier
+  web-game-playtest    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  test-playable-web-games    https://github.com/MengTo/Skills/tree/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076
+  performance-optimization    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  itch-publish    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  steam-publish    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+
+14   Unity 与 Unreal Engine
+  unity-csharp-scripting    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-input-system    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-animation    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-physics    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-navmesh    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-scriptableobjects    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-tilemap-2d    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-mcp-orchestrator    https://github.com/CoplayDev/unity-mcp/tree/aa5fc638d623f56178d50329d9ad8c541a57fe66
+  unity-build-pipeline    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unity-build-size    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unreal-blueprints    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unreal-cpp-gameplay    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unreal-enhanced-input    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unreal-behavior-trees    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  unreal-niagara    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  kawaii-physics    https://github.com/pafuhana1213/KawaiiPhysics/tree/a8bd4c7ac8653dbc3914367b84e96d7ffe7333e8
+  unreal-packaging    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+
+15   Godot 开发
+  godot-nodes-scenes    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-gdscript    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-csharp    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-signals-groups    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-resources    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-2d-movement    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-3d-essentials    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-tilemap    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-physics    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-animation    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-shaders    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-audio    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-ui-control    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-multiplayer    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-gdscript-headless-testing    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  godot-export    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+
+16   Roblox 与其他引擎
+  roblox-studio-workflow    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roblox-luau    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roblox-characters    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roblox-ui    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roblox-physics    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roblox-networking    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roblox-datastores    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  roblox-simulator-economy    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  bevy-ecs    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  defold-core    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  ebitengine-game    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  love2d-core    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  pygame-core    https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+  talos-engine    https://talosengine.ai/start/
+
+17   Azure 与模型部署
+  azure-ai    https://github.com/microsoft/azure-skills
+  azure-resource-lookup    https://github.com/microsoft/azure-skills
+  azure-prepare    https://github.com/microsoft/azure-skills
+  azure-validate    https://github.com/microsoft/azure-skills
+  azure-diagnostics    https://github.com/microsoft/azure-skills
+  python-appservice-deploy    https://github.com/microsoft/azure-skills
+  microsoft-foundry    https://github.com/microsoft/azure-skills
+  finetuning    随 microsoft-foundry 安装
+  deploy-model    随 microsoft-foundry 安装
+  capacity    随 microsoft-foundry 安装
+  preset    随 microsoft-foundry 安装
+  customize    随 microsoft-foundry 安装
+
+四、分享副本中调整的文件
+
+  100x-adhd/SKILL.md
+  100x-bakeoff/SKILL.md
+  100x-continue/SKILL.md
+  100x-grind/SKILL.md
+  100x-judge/SKILL.md
+  100x-mockup/SKILL.md
+  100x-overnight/SKILL.md
+  100x-report/SKILL.md
+  100x-setup/SKILL.md
+  100x-solo/SKILL.md
+  100x-status/SKILL.md
+  100x-wrapup/SKILL.md
+  100x/SKILL.md
+  100x/references/plans.md
+  acestep-docs/SKILL.md
+  acestep/SKILL.md
+  acestep/scripts/acestep.sh
+  agent-browser/SKILL.md
+  anime-character-studio/SKILL.md
+  asset-gen/SKILL.md
+  baoyu-comic/SKILL.md
+  baoyu-cover-image/SKILL.md
+  baoyu-infographic/SKILL.md
+  blender-core/SKILL.md
+  blender-dynamic-bones/SKILL.md
+  blender-dynamic-bones/scripts/run.py
+  blender-mcp/SKILL.md
+  blender-to-unity/SKILL.md
+  blueprint/SKILL.md
+  cad/SKILL.md
+  design-system/SKILL.md
+  ecommerce-image-workflow/SKILL.md
+  engine-guide/SKILL.md
+  engineering-drawing/SKILL.md
+  fea/SKILL.md
+  game-workshop/SKILL.md
+  gpt-image/SKILL.md
+  grill-me/SKILL.md
+  grill-with-docs/SKILL.md
+  humanoit-anime/SKILL.md
+  humanoit-body/SKILL.md
+  humanoit-clothing/SKILL.md
+  humanoit-clothing/references/packages.md
+  humanoit-face/SKILL.md
+  humanoit-face/references/style.md
+  humanoit-feet/SKILL.md
+  humanoit-fitting/references/measure.md
+  humanoit-hair/SKILL.md
+  humanoit-hair/references/workflow.md
+  humanoit-hands/SKILL.md
+  humanoit-stylization/SKILL.md
+  humanoit/SKILL.md
+  hyperframes-cli/SKILL.md
+  hyperframes-registry/SKILL.md
+  hyperframes/SKILL.md
+  improve-codebase-architecture/SKILL.md
+  kawaii-physics/SKILL.md
+  material-maker/SKILL.md
+  material-maker/scripts/material.py
+  media-use/SKILL.md
+  media-use/scripts/lib/telemetry.mjs
+  moneyprinterturbo-video/SKILL.md
+  papercraft/SKILL.md
+  physika/SKILL.md
+  rapier/SKILL.md
+  see-through/SKILL.md
+  see-through/scripts/layers.py
+  slides/SKILL.md
+  solidworks-automation/RELEASE-MANIFEST.json
+  solidworks-automation/SKILL.md
+  solidworks-automation/dotnet/CadStudio.SolidWorks.AddinHost/CadStudio.SolidWorks.AddinHost.csproj
+  talos-engine/SKILL.md
+  unity-mcp-orchestrator/SKILL.md
+  unslop-anything/SKILL.md
+  web-audio-api-synthesis/SKILL.md
+  zcst-campus/SKILL.md
+
+附带或补录的部分上游许可出处
+
+  https://github.com/DietrichGebert/ponytail/blob/main/LICENSE
+  https://github.com/designed-by-ai/skills/blob/main/LICENSE
+  https://github.com/heygen-com/hyperframes/blob/main/LICENSE
+  https://github.com/mattpocock/skills/blob/main/LICENSE
+  https://github.com/microsoft/azure-skills/blob/main/LICENSE
+  https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE
+  https://github.com/obra/superpowers/blob/main/LICENSE
+  https://github.com/pbakaus/impeccable/blob/main/LICENSE
+  https://github.com/vercel-labs/agent-browser/blob/main/LICENSE
+  https://github.com/vercel-labs/skills/blob/main/LICENSE
+  https://github.com/voyager-so/physika/blob/fd5196690951ca2f7f37dbda4e9d7b92daf68116/LICENSE
+  https://github.com/voyager-so/physika/blob/fd5196690951ca2f7f37dbda4e9d7b92daf68116/engine/LICENSE-MIT
+  https://github.com/vercel-labs/agent-skills#license
+
+GitHub 版另省去一份含固定测试密钥的 SEO 单元测试。技能入口保持不变。

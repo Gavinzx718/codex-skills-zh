@@ -1,0 +1,4 @@
+interface:
+  display_name: "Talos Engine"
+  short_description: "检查本机 Talos Engine 的启动器和项目连接，按授权接入 Codex"
+  default_prompt: "用 $talos-engine 检查这台电脑能否打开项目并连接编辑器。"

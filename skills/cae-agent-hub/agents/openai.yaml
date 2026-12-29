@@ -1,0 +1,4 @@
+interface:
+  display_name: "CAE Agent Hub · 机械仿真"
+  short_description: "规划支架受力与振动仿真，复核有限元分析设置、日志及结果"
+  default_prompt: "用 $cae-agent-hub 梳理电机支架的受力、约束、网格和验证方案，标出还缺少的尺寸和材料数据。"

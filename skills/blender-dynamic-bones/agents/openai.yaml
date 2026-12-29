@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Dynamic Bones"
+  short_description: "给 Blender 里的发梢、裙摆和吊坠添加物理摆动，检查并烘焙动画"
+  default_prompt: "请用 $blender-dynamic-bones 检查这个工程的挂件骨链，模拟急停后的摆动并另存烘焙副本。"
